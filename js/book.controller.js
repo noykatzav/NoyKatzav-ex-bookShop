@@ -32,5 +32,7 @@ function onUpdateBook(bookId) {
 }
 
 function onRemoveBook(bookId) {
-    removeBook()
+    removeBook(bookId)
+
+    renderBooks()
 }
