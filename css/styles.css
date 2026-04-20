@@ -6,6 +6,7 @@ body {
     display: grid;
     align-items: center;
     justify-items: center;
+    gap: 15px;
 } 
 
 table {
@@ -24,6 +25,14 @@ td, th {
     padding: 5px;
 }
 
-thead{
+thead {
     background-color: rgb(199, 197, 197);
+}
+
+button {
+    background-color: rgb(183, 206, 255);
+    border: none;
+    border-radius: 5px;
+
+    height: 2em;
 }
