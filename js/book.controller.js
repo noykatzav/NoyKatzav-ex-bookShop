@@ -23,12 +23,17 @@ function renderBooks() {
     elBooksTable.innerHTML = booksHtmls.join('')
 }
 
+
 function onReadBook(bookId) {
     console.log('read')
 }
 
 function onUpdateBook(bookId) {
-    updatePrice()
+    const newPrice = +prompt('Please enter the new price')
+    
+    updatePrice(bookId, newPrice)
+
+    renderBooks()
 }
 
 function onRemoveBook(bookId) {

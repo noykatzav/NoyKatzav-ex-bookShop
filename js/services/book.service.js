@@ -74,6 +74,8 @@ function removeBook(bookId) {
     gBooks.splice(bookIdx, 1)
   }
 
-function updatePrice() {
-  console.log('update')
+function updatePrice(bookId, newPrice) {
+  const currBook = gBooks.find(book => book.id === bookId)  
+
+  currBook.price = newPrice
 }
