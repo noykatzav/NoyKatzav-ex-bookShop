@@ -30,7 +30,7 @@ function onReadBook(bookId) {
 
 function onUpdateBook(bookId) {
     const newPrice = +prompt('Please enter the new price')
-    
+
     updatePrice(bookId, newPrice)
 
     renderBooks()
@@ -39,5 +39,15 @@ function onUpdateBook(bookId) {
 function onRemoveBook(bookId) {
     removeBook(bookId)
 
+    renderBooks()
+}
+
+function onAddBook() {
+    const title = prompt('What`s the title of your book?')
+    const price =  +prompt('What`s the price of your book?')
+
+    if (!title || !price) return
+    
+    addBook(title, price)
     renderBooks()
 }

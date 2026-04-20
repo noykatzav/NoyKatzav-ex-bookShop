@@ -79,3 +79,14 @@ function updatePrice(bookId, newPrice) {
 
   currBook.price = newPrice
 }
+
+function addBook(newTitle, newPrice) {
+  
+  const newBook = {
+    id: generateId(),
+    title: newTitle,
+    price: newPrice,
+  }
+
+  gBooks.push(newBook)
+}
