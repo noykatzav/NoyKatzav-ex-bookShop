@@ -41,13 +41,15 @@ function onUpdateBook(bookId) {
     updatePrice(bookId, newPrice)
 
     renderBooks()
+
+    showSuccessModal('Book price updated successfully!')
 }
 
 function onRemoveBook(bookId) {
     removeBook(bookId)
     renderBooks()
 
-    showSuccessModal()
+    showSuccessModal('Book deleted successfully!')
 }
 
 function onAddBook() {
@@ -58,6 +60,8 @@ function onAddBook() {
     
     addBook(title, price)
     renderBooks()
+
+    showSuccessModal('Book added successfully!')
 }
 
 function handleFilterInput(event) {
@@ -80,8 +84,10 @@ function showDetailsModal() {
     elModal.showModal()
 }
 
-function showSuccessModal() {
+function showSuccessModal(txt) {
     const elModal = document.querySelector(".success-modal")
+    elModal.innerText = txt + ' ✅'
+
     elModal.showModal()
 
     setTimeout(() => {
