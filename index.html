@@ -8,7 +8,14 @@
     <title>Book Shop I</title>
 </head>
 <body onload="onInit()">
-       
+
+    <dialog class="details-modal">
+        <form method="dialog">            
+            <button>X</button>
+            <pre></pre>
+        </form>
+    </dialog>
+
     <section>
         <table>
             <thead>
@@ -26,7 +33,7 @@
     </section>  
     
     <button class="add" onclick="onAddBook()">Add New Book</button>
-    
+
     <script src="js/book.controller.js"></script>
     <script src="js/services/book.service.js"></script>
     <script src="js/utils.js"></script>

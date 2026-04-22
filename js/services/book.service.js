@@ -68,20 +68,24 @@ function getBooks() {
   return gBooks
 }
 
+function getBook(bookId) {
+  return gBooks.find(book => book.id === bookId)
+}
+
 function removeBook(bookId) {
-    const bookIdx = gBooks.findIndex(book => book.id === bookId)  
-    
-    gBooks.splice(bookIdx, 1)
-  }
+  const bookIdx = gBooks.findIndex(book => book.id === bookId)
+
+  gBooks.splice(bookIdx, 1)
+}
 
 function updatePrice(bookId, newPrice) {
-  const currBook = gBooks.find(book => book.id === bookId)  
+  const currBook = getBook(bookId)
 
   currBook.price = newPrice
 }
 
 function addBook(newTitle, newPrice) {
-  
+
   const newBook = {
     id: generateId(),
     title: newTitle,

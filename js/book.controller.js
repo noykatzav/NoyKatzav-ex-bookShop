@@ -5,8 +5,6 @@ function onInit() {
 }
 
 function renderBooks() {
-    console.log('Let`s render books table')
-
     const books = getBooks()
 
     const booksHtmls = books.map(book => `<tr class="book book${book.id}">
@@ -25,7 +23,13 @@ function renderBooks() {
 
 
 function onReadBook(bookId) {
-    console.log('read')
+    const currBook = getBook(bookId)
+
+    const elBookDetails = document.querySelector('pre')
+    elBookDetails.innerText =
+    `Title: ${currBook.title}\nPrice: ${currBook.price}`
+
+    showDetailsModal()
 }
 
 function onUpdateBook(bookId) {
@@ -50,4 +54,10 @@ function onAddBook() {
     
     addBook(title, price)
     renderBooks()
+}
+
+function showDetailsModal() {
+    const elModal = document.querySelector(".details-modal")
+
+    elModal.showModal()
 }

@@ -36,3 +36,17 @@ button {
 
     height: 2em;
 }
+
+.details-modal {
+    /* align-items: center;
+    justify-content: center; */
+    gap: 5px;
+
+    /* width: 30vw;
+    height: 30vh; */
+  
+    background-color: rgb(227, 235, 255);
+    border-radius: 10px;
+
+    font-family: monospace;
+}
