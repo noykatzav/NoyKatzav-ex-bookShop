@@ -45,8 +45,9 @@ function onUpdateBook(bookId) {
 
 function onRemoveBook(bookId) {
     removeBook(bookId)
-
     renderBooks()
+
+    showSuccessModal()
 }
 
 function onAddBook() {
@@ -73,9 +74,17 @@ function onClearBooksFilter() {
     renderBooks()
 }
 
-
 function showDetailsModal() {
     const elModal = document.querySelector(".details-modal")
 
     elModal.showModal()
+}
+
+function showSuccessModal() {
+    const elModal = document.querySelector(".success-modal")
+    elModal.showModal()
+
+    setTimeout(() => {
+    elModal.close()
+    }, 2000)
 }
