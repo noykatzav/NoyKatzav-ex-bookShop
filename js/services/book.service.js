@@ -1,5 +1,7 @@
 'use strict'
 
+const STORAGE_KEY = 'books'
+
 var gBooks = []
 const demoBooks = [
   {
@@ -64,6 +66,7 @@ const demoBooks = [
   },
 ]
 
+
 function getBooks(txt) {
   if (!txt) return gBooks
 
@@ -102,9 +105,9 @@ function addBook(newTitle, newPrice) {
 }
 
 function fetchBooks() {
-  const booksLoc = localStorage.getItem('books')
+  const booksLoc = localStorage.getItem(STORAGE_KEY)
 
-  if (booksLoc && booksLoc !== 'undefined') gBooks = JSON.parse(booksLoc)
+  if (booksLoc && booksLoc.length > 1) gBooks = JSON.parse(booksLoc)
   else {
     gBooks = demoBooks
     saveBooks()
@@ -112,5 +115,5 @@ function fetchBooks() {
 }
 
 function saveBooks() {
-  localStorage.setItem('books', JSON.stringify(gBooks))
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(gBooks))
 }
