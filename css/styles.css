@@ -16,6 +16,19 @@ body {
     font-size: 1rem;
 } 
 
+footer {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    
+    padding: 0.5rem;
+
+    text-align: center;
+
+    background-color: var(--primary-color);
+}
+
 table {
     margin: 20px auto 0;
     border: 1px solid rgb(132, 132, 132);

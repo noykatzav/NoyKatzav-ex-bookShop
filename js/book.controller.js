@@ -3,6 +3,8 @@
 function onInit() {
     fetchBooks()
     renderBooks()
+
+    calculateStatistics()
 }
 
 function renderBooks(books=getBooks()) {
@@ -19,6 +21,8 @@ function renderBooks(books=getBooks()) {
 
     const elBooksTable = document.querySelector('tbody')
     elBooksTable.innerHTML = booksHtmls.join('')
+
+    renderFooter()
 }
 
 
@@ -107,4 +111,34 @@ function showFailureModal(txt) {
     setTimeout(() => {
     elModal.close()
     }, 2000)
+}
+
+function renderFooter() {
+    const elFooter = document.querySelector("footer")
+    const bookCounters = calculateStatistics()
+    const footerTxts = []
+
+    footerTxts.push(`<b>Expensive:</b> ${bookCounters.expensive || 0}`)
+    footerTxts.push(`<b>Average:</b> ${bookCounters.average || 0}`)
+    footerTxts.push(`<b>Cheap</b>: ${bookCounters.cheap || 0}`)
+    
+    elFooter.innerHTML = footerTxts.join('  |  ')
+}
+
+function calculateStatistics() {
+    const allBooks = getBooks()
+    
+    return allBooks.reduce((counters, book) => {
+            if (book.price > 200) {
+                if (!counters['expensive']) counters['expensive'] = 0
+                counters['expensive']++
+            } else if (book.price >= 80) {
+                if (!counters['average']) counters['average'] = 0
+                counters['average']++
+            } else {
+                if (!counters['cheap']) counters['cheap'] = 0
+                counters['cheap']++
+            }
+            return counters        
+        }, {})
 }
