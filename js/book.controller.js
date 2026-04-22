@@ -73,7 +73,7 @@ function onAddBook() {
 
 function handleFilterInput(event) {
     const filterVal = event.target.value
-    const filteredBooks = filterBooksByTitle(filterVal)
+    const filteredBooks = getBooks(filterVal)
 
     renderBooks(filteredBooks)
 }

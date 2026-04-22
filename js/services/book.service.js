@@ -64,8 +64,10 @@ const demoBooks = [
   },
 ]
 
-function getBooks() {
-  return gBooks
+function getBooks(txt) {
+  if (!txt) return gBooks
+
+  return gBooks.filter(book => book.title.toLowerCase().includes(txt.toLowerCase()))
 }
 
 function getBook(bookId) {
@@ -111,8 +113,4 @@ function fetchBooks() {
 
 function saveBooks() {
   localStorage.setItem('books', JSON.stringify(gBooks))
-}
-
-function filterBooksByTitle(txt) {
-  return gBooks.filter(book => book.title.toLowerCase().includes(txt.toLowerCase()))
 }
