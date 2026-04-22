@@ -1,7 +1,7 @@
 'use strict'
 
-
-const gBooks = [
+var gBooks = []
+const demoBooks = [
   {
     id: 'bk6F21',
     title: 'The Girl with the Dragon Tattoo',
@@ -76,12 +76,15 @@ function removeBook(bookId) {
   const bookIdx = gBooks.findIndex(book => book.id === bookId)
 
   gBooks.splice(bookIdx, 1)
+  saveBooks()
 }
 
 function updatePrice(bookId, newPrice) {
   const currBook = getBook(bookId)
 
   currBook.price = newPrice
+
+  saveBooks()
 }
 
 function addBook(newTitle, newPrice) {
@@ -93,4 +96,19 @@ function addBook(newTitle, newPrice) {
   }
 
   gBooks.push(newBook)
+  saveBooks()
+}
+
+function fetchBooks() {
+  const booksLoc = localStorage.getItem('books')
+
+  if (booksLoc && booksLoc !== 'undefined') gBooks = JSON.parse(booksLoc)
+  else {
+    gBooks = demoBooks
+    saveBooks()
+  }
+}
+
+function saveBooks() {
+  localStorage.setItem('books', JSON.stringify(gBooks))
 }
