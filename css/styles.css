@@ -1,12 +1,15 @@
 * {
     box-sizing: border-box;
 }
- 
+
 body {
     display: grid;
     align-items: center;
     justify-items: center;
     gap: 15px;
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
 } 
 
 table {
@@ -15,7 +18,7 @@ table {
     border-collapse: collapse;
 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 1em;
+    font-size: 1rem;
     text-align: left;
 
 }
@@ -34,19 +37,20 @@ button {
     border: none;
     border-radius: 5px;
 
-    height: 2em;
+    height: 2rem;
 }
 
-.details-modal {
-    /* align-items: center;
-    justify-content: center; */
-    gap: 5px;
-
-    /* width: 30vw;
-    height: 30vh; */
-  
+.details-modal {  
     background-color: rgb(227, 235, 255);
     border-radius: 10px;
+    border: darkblue solid 2px;
 
-    font-family: monospace;
+    font-size: 1rem;
+    text-align: center;
+    font-weight: bold;
+    
+}
+
+pre img {
+    height: 350px;
 }

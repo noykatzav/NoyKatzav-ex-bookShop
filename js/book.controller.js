@@ -26,8 +26,8 @@ function onReadBook(bookId) {
     const currBook = getBook(bookId)
 
     const elBookDetails = document.querySelector('pre')
-    elBookDetails.innerText =
-    `Title: ${currBook.title}\nPrice: ${currBook.price}`
+    elBookDetails.innerHTML =
+    `${currBook.title}\n\n${currBook.price}₪\n\n<img src="${currBook.imgUrl}">`
 
     showDetailsModal()
 }
