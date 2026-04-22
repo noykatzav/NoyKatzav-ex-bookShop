@@ -56,7 +56,10 @@ function onAddBook() {
     const title = prompt('What`s the title of your book?')
     const price =  +prompt('What`s the price of your book?')
 
-    if (!title || !price) return
+    if (!title || !price) {
+        showFailureModal('Book title or price are empty')
+        return
+    }
     
     addBook(title, price)
     renderBooks()
@@ -87,6 +90,17 @@ function showDetailsModal() {
 function showSuccessModal(txt) {
     const elModal = document.querySelector(".success-modal")
     elModal.innerText = txt + ' ✅'
+
+    elModal.showModal()
+
+    setTimeout(() => {
+    elModal.close()
+    }, 2000)
+}
+
+function showFailureModal(txt) {
+    const elModal = document.querySelector(".failure-modal")
+    elModal.innerText = txt + ' ❗️'
 
     elModal.showModal()
 
