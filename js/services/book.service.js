@@ -112,3 +112,7 @@ function fetchBooks() {
 function saveBooks() {
   localStorage.setItem('books', JSON.stringify(gBooks))
 }
+
+function filterBooksByTitle(txt) {
+  return gBooks.filter(book => book.title.toLowerCase().includes(txt.toLowerCase()))
+}

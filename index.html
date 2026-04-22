@@ -18,7 +18,11 @@
         </form>
     </dialog>
 
+    
     <section>
+        <input type="text" class="filter-input" placeholder="Search book title" oninput="handleFilterInput(event)">
+        <button class="filter-button" onclick="onClearBooksFilter()">Clear</button>
+
         <table>
             <thead>
                 <tr>

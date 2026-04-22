@@ -1,3 +1,7 @@
+:root {
+    --primary-color: rgb(208, 223, 255);
+}
+
 * {
     box-sizing: border-box;
 }
@@ -29,15 +33,15 @@ td, th {
 }
 
 thead {
-    background-color: rgb(199, 197, 197);
+    background-color: var(--primary-color);
 }
 
 button {
-    background-color: rgb(183, 206, 255);
+    background-color: var(--primary-color);
     border: none;
     border-radius: 5px;
 
-    height: 2rem;
+    height: 1.5rem;
 }
 
 .details-modal {  
@@ -53,4 +57,9 @@ button {
 
 pre img {
     height: 350px;
+}
+
+input {
+    border: var(--primary-color) solid 2px;
+    height: 1.5rem;
 }

@@ -5,8 +5,7 @@ function onInit() {
     renderBooks()
 }
 
-function renderBooks() {
-    const books = getBooks()
+function renderBooks(books=getBooks()) {
 
     const booksHtmls = books.map(book => `<tr class="book book${book.id}">
                     <td>${book.title}</td>
@@ -59,6 +58,21 @@ function onAddBook() {
     addBook(title, price)
     renderBooks()
 }
+
+function handleFilterInput(event) {
+    const filterVal = event.target.value
+    const filteredBooks = filterBooksByTitle(filterVal)
+
+    renderBooks(filteredBooks)
+}
+
+function onClearBooksFilter() {
+    const filterInput = document.querySelector(".filter-input")
+    filterInput.value = ''
+    
+    renderBooks()
+}
+
 
 function showDetailsModal() {
     const elModal = document.querySelector(".details-modal")
