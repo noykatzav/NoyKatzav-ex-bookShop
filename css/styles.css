@@ -10,7 +10,7 @@ body {
     display: grid;
     align-items: center;
     justify-items: center;
-    gap: 15px;
+    gap: 10px;
 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 1rem;
@@ -62,6 +62,25 @@ dialog {
     font-size: 1rem;
     text-align: center;
     font-weight: bold;
+}
+.main {
+    display: grid; 
+    /* grid-template-columns: 1fr; */
+
+    justify-items: center;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr 1.5fr;
+    justify-items: start;
+    gap: 2px;
+
+    width: 65%;
+}
+
+.add {
+    justify-self: end;
 }
 
 .details-modal {  

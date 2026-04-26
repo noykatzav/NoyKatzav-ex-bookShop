@@ -26,9 +26,13 @@
         <form method="dialog"></form>
     </dialog>
     
-    <section>
-        <input type="text" class="filter-input" placeholder="Search book title" oninput="handleFilterInput(event)">
-        <button class="filter-button" onclick="onClearBooksFilter()">Clear</button>
+    <section class="main">
+        <Section class="actions">
+            <input type="text" class="filter-input" placeholder="Search book title" oninput="handleFilterInput(event)">
+            <button class="clear-filter" onclick="onClearBooksFilter()">Clear</button>
+    
+            <button class="add" onclick="onAddBook()">Add New Book</button>
+        </Section>
 
         <table>
             <thead>
@@ -44,8 +48,6 @@
           
         </table>
     </section>  
-    
-    <button class="add" onclick="onAddBook()">Add New Book</button>
 
     <footer></footer>
 
