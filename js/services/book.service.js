@@ -117,3 +117,13 @@ function fetchBooks() {
 function saveBooks() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(gBooks))
 }
+
+function calculateStats() {
+    
+    return gBooks.reduce((counters, book) => {
+          if (book.price > 200) counters.expensive++
+          else if (book.price >= 80) counters.average++
+          else counters.cheap++
+          return counters       
+        }, {expensive: 0, average: 0, cheap: 0})
+}
