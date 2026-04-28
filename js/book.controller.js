@@ -29,7 +29,8 @@ function renderBooks(books=getBooks()) {
 function onReadBook(bookId) {
     const currBook = getBook(bookId)
     
-    var details = `${currBook.title}\n\n${currBook.price} ₪`
+    var details = `${currBook.title}\n\n${currBook.price} ₪\n\nRating: ${currBook.rating}`
+
     if (currBook.imgUrl) details+= `\n\n<img src="${currBook.imgUrl}">`
     
     const elBookDetails = document.querySelector('pre')
