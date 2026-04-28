@@ -44,6 +44,10 @@ td, th {
     padding: 5px;
 }
 
+.rating, .price {
+    text-align: center;
+}
+
 thead {
     background-color: var(--primary-color);
 }
@@ -69,13 +73,13 @@ dialog {
     justify-items: center;
 }
 
-.actions {
+.control-bar {
     display: grid;
     grid-template-columns: 1fr 2.5fr 1.5fr;
     justify-items: start;
     gap: 2px;
 
-    width: 65%;
+    width: 80%;
 }
 
 .add {

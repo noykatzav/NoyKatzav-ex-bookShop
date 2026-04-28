@@ -3,17 +3,16 @@
 function onInit() {
     fetchBooks()
     renderBooks()
-
-    calculateStatistics()
 }
 
 function renderBooks(books=getBooks()) {
 
     const booksHtmls = books.map(book => `
         <tr class="book book${book.id}">
-            <td>${book.title}</td>
-            <td>${book.price} ₪</td>
-            <td>                        
+            <td class="title">${book.title}</td>
+            <td class="rating">${book.rating}</td>
+            <td class="price">${book.price} ₪</td>
+            <td class="actions">                        
                 <button onclick="onReadBook('${book.id}')">Read</button>
                 <button onclick="onUpdateBook('${book.id}')">Update</button>
                 <button onclick="onRemoveBook('${book.id}')">Delete</button>
