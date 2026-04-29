@@ -77,8 +77,9 @@ const demoBooks = [
 ]
 
 
-function getBooks(filterBy = {}) {
+function getBooks() {
   var allBooks = [...gBooks]
+  const filterBy = gQueryOptions.filterBy
   
   if (filterBy.title) allBooks = allBooks.filter(book => book.title.toLowerCase().includes(filterBy.title.toLowerCase()))
   if (filterBy.minRating) allBooks = allBooks.filter(book => book.rating >= filterBy.minRating)

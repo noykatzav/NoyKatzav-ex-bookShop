@@ -1,11 +1,14 @@
 'use strict'
+var gQueryOptions = {filterBy: {title: '', minRating: 0}}
+
 
 function onInit() {
     fetchBooks()
     renderBooks()
 }
 
-function renderBooks(books=getBooks()) {
+function renderBooks() {
+    var books = getBooks(gQueryOptions)
 
     const booksHtmls = books.map(book => `
         <tr class="book book${book.id}">
@@ -82,19 +85,23 @@ function onRatingFilter() {
 function onFilters() {
     const titleFilterVal = document.querySelector(".title-filter").value
     const ratingFilterVal = document.querySelector(".rating-filter").value
+    
+    gQueryOptions.filterBy = {
+        title: titleFilterVal, 
+        minRating: +ratingFilterVal
+    }
 
-    const filteredBooks = getBooks({title: titleFilterVal, minRating: +ratingFilterVal})
-
-    renderBooks(filteredBooks)
+    renderBooks()
 }
 
 function onClearFilters() {
-    const titleFilter = document.querySelector(".title-filter")
-    const ratingFilter = document.querySelector(".rating-filter")
+    const elTitleFilter = document.querySelector(".title-filter")
+    const elRatingFilter = document.querySelector(".rating-filter")
 
-    titleFilter.value = ''
-    ratingFilter.value = ''
+    elTitleFilter.value = ''
+    elRatingFilter.value = ''
     
+    gQueryOptions.filterBy = {title: '', minRating: 0}
     renderBooks()
 }
 
