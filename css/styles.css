@@ -75,7 +75,7 @@ dialog {
 
 .control-bar {
     display: grid;
-    grid-template-columns: 1fr 2.5fr 1.5fr;
+    grid-template-columns: 1fr 1fr 1fr 1.5fr;
     justify-items: start;
     gap: 2px;
 
@@ -105,7 +105,7 @@ pre img {
     height: 350px;
 }
 
-input {
+input, select {
     border: var(--primary-color) solid 2px;
     height: 1.5rem;
 }

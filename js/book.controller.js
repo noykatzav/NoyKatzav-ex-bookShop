@@ -74,16 +74,26 @@ function onAddBook() {
     showSuccessModal('Book added successfully!')
 }
 
-function handleFilterInput(event) {
-    const filterVal = event.target.value
-    const filteredBooks = getBooks(filterVal)
+function onRatingFilter() {
+    console.log('lets filter')
+}
+
+
+function onFilters() {
+    const titleFilterVal = document.querySelector(".title-filter").value
+    const ratingFilterVal = document.querySelector(".rating-filter").value
+
+    const filteredBooks = getBooks({title: titleFilterVal, minRating: +ratingFilterVal})
 
     renderBooks(filteredBooks)
 }
 
-function onClearBooksFilter() {
-    const filterInput = document.querySelector(".filter-input")
-    filterInput.value = ''
+function onClearFilters() {
+    const titleFilter = document.querySelector(".title-filter")
+    const ratingFilter = document.querySelector(".rating-filter")
+
+    titleFilter.value = ''
+    ratingFilter.value = ''
     
     renderBooks()
 }

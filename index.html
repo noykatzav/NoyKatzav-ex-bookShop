@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/styles.css">
-    <title>Book Shop I</title>
+    <title>Book Shop</title>
 </head>
 <body onload="onInit()">
 
@@ -28,8 +28,22 @@
     
     <section class="main">
         <Section class="control-bar">
-            <input type="text" class="filter-input" placeholder="Search book title" oninput="handleFilterInput(event)">
-            <button class="clear-filter" onclick="onClearBooksFilter()">Clear</button>
+            <input type="text" class="title-filter" placeholder="Search book title" oninput="onFilters(event)">
+            <select class="rating-filter" onchange="onFilters()">
+                <option value="">Select Rating</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+            <button class="clear-filter" onclick="onClearFilters()">Clear</button>
+            <!-- <div class="rating-filter"> -->
+                <!-- <label>
+                    <span>Descending</span>
+                    <input class="sort-dir" type="checkbox" oninput="onSetSortBy()" />
+                </label> -->
+            </div>
     
             <button class="add" onclick="onAddBook()">Add New Book</button>
         </Section>

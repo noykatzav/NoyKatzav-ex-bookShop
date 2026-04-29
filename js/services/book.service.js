@@ -77,10 +77,13 @@ const demoBooks = [
 ]
 
 
-function getBooks(txt) {
-  if (!txt) return gBooks
+function getBooks(filterBy = {}) {
+  var allBooks = [...gBooks]
+  
+  if (filterBy.title) allBooks = allBooks.filter(book => book.title.toLowerCase().includes(filterBy.title.toLowerCase()))
+  if (filterBy.minRating) allBooks = allBooks.filter(book => book.rating >= filterBy.minRating)
 
-  return gBooks.filter(book => book.title.toLowerCase().includes(txt.toLowerCase()))
+  return allBooks
 }
 
 function getBook(bookId) {
