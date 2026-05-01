@@ -67,6 +67,11 @@ dialog {
     text-align: center;
     font-weight: bold;
 }
+
+span {
+    font-size: 0.8rem;
+}
+
 .main {
     display: grid; 
 
@@ -75,11 +80,13 @@ dialog {
 
 .control-bar {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1.5fr;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    
     justify-items: start;
-    gap: 2px;
+    column-gap: 3px;
 
-    width: 80%;
+    width: 95%;
 }
 
 .add {
@@ -108,4 +115,21 @@ pre img {
 input, select {
     border: var(--primary-color) solid 2px;
     height: 1.5rem;
+}
+
+label {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr;
+    
+    align-items: center;
+    font-size: 0.8rem;
+} 
+
+.sort-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);    
+}
+
+.rating-filter, .sort-field {
+    width: 100%;
 }

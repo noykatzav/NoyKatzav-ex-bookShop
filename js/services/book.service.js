@@ -79,12 +79,17 @@ const demoBooks = [
 fetchBooks()
 
 
-function getBooks() {
+function getBooks(options = {}) {
   var allBooks = [...gBooks]
-  const filterBy = gQueryOptions.filterBy
+  const filterBy = options.filterBy
+  const sortBy = options.sortBy
   
   if (filterBy.title) allBooks = allBooks.filter(book => book.title.toLowerCase().includes(filterBy.title.toLowerCase()))
   if (filterBy.minRating) allBooks = allBooks.filter(book => book.rating >= filterBy.minRating)
+
+  if (sortBy.sortField === 'title') allBooks.sort((book1, book2) => book1.title.localeCompare(book2.title) * sortBy.sortDir)
+  else if (sortBy.sortField === 'rating') allBooks.sort((book1, book2) => (book1.rating - book2.rating) * sortBy.sortDir)
+  else if (sortBy.sortField === 'price') allBooks.sort((book1, book2) => (book1.price - book2.price) * sortBy.sortDir)
 
   return allBooks
 }

@@ -1,5 +1,8 @@
 'use strict'
-var gQueryOptions = {filterBy: {title: '', minRating: 0}}
+var gQueryOptions = {
+    filterBy: {title: '', minRating: 0},
+    sortBy: { sortField: '', sortDir: 1 }
+}
 
 
 function onInit() {
@@ -77,11 +80,6 @@ function onAddBook() {
     showSuccessModal('Book added successfully!')
 }
 
-function onRatingFilter() {
-    console.log('lets filter')
-}
-
-
 function onFilters() {
     const titleFilterVal = document.querySelector(".title-filter").value
     const ratingFilterVal = document.querySelector(".rating-filter").value
@@ -103,6 +101,19 @@ function onClearFilters() {
     elRatingFilter.value = ''
     
     gQueryOptions.filterBy = {title: '', minRating: 0}
+    setQueryParams()
+    renderBooks()
+}
+
+function onSort() {
+    const elSortFieldVal = document.querySelector(".sort-field")
+    const elSortDir = document.querySelector('input[name="sort-dir"]:checked')
+    
+    gQueryOptions.sortBy = {
+        sortField: elSortFieldVal.value, 
+        sortDir: +elSortDir.value
+    }
+
     setQueryParams()
     renderBooks()
 }
@@ -158,6 +169,14 @@ function readQueryParams() {
         minRating: +queryParams.get('minRating')
     }
 
+     if(queryParams.get('sortField')) {
+        const prop = queryParams.get('sortField')
+        const dir = queryParams.get('sortDir')
+
+        gQueryOptions.sortBy.sortField = prop
+        gQueryOptions.sortBy.sortDir = dir
+    }
+
     renderQueryParams()
 }
 
@@ -165,6 +184,12 @@ function renderQueryParams() {
    
     document.querySelector('.title-filter').value = gQueryOptions.filterBy.title
     document.querySelector('.rating-filter').value = gQueryOptions.filterBy.minRating
+
+    const sortField = gQueryOptions.sortBy.sortField
+    const sortDir = +gQueryOptions.sortBy.sortDir
+
+    document.querySelector('.sort-field').value = sortField || ''
+    document.querySelector(`input[name="sort-dir"][value="${sortDir}"]`).checked = true
 }
 
 function setQueryParams() {
@@ -172,6 +197,12 @@ function setQueryParams() {
 
     queryParams.set('title', gQueryOptions.filterBy.title)
     queryParams.set('minRating', gQueryOptions.filterBy.minRating)
+
+    if (gQueryOptions.sortBy.sortField) {
+        queryParams.set('sortField', gQueryOptions.sortBy.sortField)
+        queryParams.set('sortDir', gQueryOptions.sortBy.sortDir)
+    }
+
 
     const newUrl = 
         window.location.protocol + "//" + 

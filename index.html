@@ -37,15 +37,22 @@
                 <option value="4">4</option>
                 <option value="5">5</option>
             </select>
+            
             <button class="clear-filter" onclick="onClearFilters()">Clear</button>
-            <!-- <div class="rating-filter"> -->
-                <!-- <label>
-                    <span>Descending</span>
-                    <input class="sort-dir" type="checkbox" oninput="onSetSortBy()" />
-                </label> -->
+
+            <button class="add" onclick="onAddBook()">+</button>
+            
+            <select class="sort-field" onchange="onSort()">
+                <option value="">Select Sorting</option>
+                <option value="title">Title</option>
+                <option value="rating">Rating</option>
+                <option value="price">Price</option>
+            </select>
+
+            <div class="sort-controls">
+                <label><input type="radio" name="sort-dir" value="1" onchange="onSort()">Asc</label>
+                <label><input type="radio" name="sort-dir" value="-1" onchange="onSort()">Desc</label>
             </div>
-    
-            <button class="add" onclick="onAddBook()">Add New Book</button>
         </Section>
 
         <table>
