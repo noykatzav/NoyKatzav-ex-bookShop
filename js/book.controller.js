@@ -3,7 +3,7 @@ var gQueryOptions = {filterBy: {title: '', minRating: 0}}
 
 
 function onInit() {
-    fetchBooks()
+    readQueryParams()
     renderBooks()
 }
 
@@ -91,6 +91,7 @@ function onFilters() {
         minRating: +ratingFilterVal
     }
 
+    setQueryParams()
     renderBooks()
 }
 
@@ -102,6 +103,7 @@ function onClearFilters() {
     elRatingFilter.value = ''
     
     gQueryOptions.filterBy = {title: '', minRating: 0}
+    setQueryParams()
     renderBooks()
 }
 
@@ -143,4 +145,38 @@ function renderStats() {
     footerTxts.push(`<b>Cheap</b>: ${bookCounters.cheap || 0}`)
     
     elFooter.innerHTML = footerTxts.join('  |  ')
+}
+
+
+// Query Params
+
+function readQueryParams() {
+    const queryParams = new URLSearchParams(window.location.search)
+    
+    gQueryOptions.filterBy = {
+        title: queryParams.get('title'),
+        minRating: +queryParams.get('minRating')
+    }
+
+    renderQueryParams()
+}
+
+function renderQueryParams() {
+   
+    document.querySelector('.title-filter').value = gQueryOptions.filterBy.title
+    document.querySelector('.rating-filter').value = gQueryOptions.filterBy.minRating
+}
+
+function setQueryParams() {
+    const queryParams = new URLSearchParams()
+
+    queryParams.set('title', gQueryOptions.filterBy.title)
+    queryParams.set('minRating', gQueryOptions.filterBy.minRating)
+
+    const newUrl = 
+        window.location.protocol + "//" + 
+        window.location.host + 
+        window.location.pathname + '?' + queryParams.toString()
+
+    window.history.pushState({ path: newUrl }, '', newUrl)
 }

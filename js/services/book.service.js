@@ -76,6 +76,8 @@ const demoBooks = [
   },
 ]
 
+fetchBooks()
+
 
 function getBooks() {
   var allBooks = [...gBooks]
