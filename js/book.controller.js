@@ -32,6 +32,11 @@ function renderBooks() {
     renderStats()
 }
 
+function renderPageNum() {
+    const elPageNum = document.querySelector(".page-num")
+    elPageNum.innerText = gQueryOptions.page.idx + 1
+}
+
 
 function onReadBook(bookId) {
     const currBook = getBook(bookId)
@@ -69,13 +74,15 @@ function onRemoveBook(bookId) {
 function onAddBook() {
     const title = prompt('What`s the title of your book?')
     const price =  +prompt('What`s the price of your book?')
+    const rating =  +prompt('What`s your book`s rating?')
 
-    if (!title || !price) {
+
+    if (!title || !price || !rating) {
         showFailureModal('Book title or price are empty')
         return
     }
     
-    addBook(title, price)
+    addBook(title, price, rating)
     renderBooks()
 
     showSuccessModal('Book added successfully!')
@@ -102,8 +109,11 @@ function onClearFilters() {
     elRatingFilter.value = ''
     
     gQueryOptions.filterBy = {title: '', minRating: 0}
+    gQueryOptions.page.idx = 0
+    
     setQueryParams()
     renderBooks()
+    renderPageNum()
 }
 
 function onSort() {
@@ -122,23 +132,23 @@ function onSort() {
 function onNextPage() {
     const lastPageIdx = getLastPageIdx(gQueryOptions.filterBy, gQueryOptions.page.size)
 
-    if (gQueryOptions.page.idx + 1 > lastPageIdx) return
+    if (gQueryOptions.page.idx + 1 > lastPageIdx) gQueryOptions.page.idx = 0
+    else gQueryOptions.page.idx++ 
     
-    gQueryOptions.page.idx++ 
+    setQueryParams()
     renderBooks()
-
-    const elPageNum = document.querySelector(".page-num")
-    elPageNum.innerText = gQueryOptions.page.idx + 1
+    renderPageNum()
 }
 
 function onPrevPage() {
-    if (gQueryOptions.page.idx - 1 < 0) return
+    const lastPageIdx = getLastPageIdx(gQueryOptions.filterBy, gQueryOptions.page.size)
     
-    gQueryOptions.page.idx--
-    renderBooks()
+    if (gQueryOptions.page.idx - 1 < 0) gQueryOptions.page.idx = lastPageIdx
+    else gQueryOptions.page.idx--
 
-    const elPageNum = document.querySelector(".page-num")
-    elPageNum.innerText = gQueryOptions.page.idx + 1
+    setQueryParams()
+    renderBooks()
+    renderPageNum()
 }
 
 function showDetailsModal() {
@@ -192,12 +202,17 @@ function readQueryParams() {
         minRating: +queryParams.get('minRating')
     }
 
-     if(queryParams.get('sortField')) {
+     if (queryParams.get('sortField')) {
         const prop = queryParams.get('sortField')
         const dir = queryParams.get('sortDir')
 
         gQueryOptions.sortBy.sortField = prop
         gQueryOptions.sortBy.sortDir = dir
+    }
+    
+    if (queryParams.get('pageIdx')) {
+        gQueryOptions.page.idx = +queryParams.get('pageIdx')
+        gQueryOptions.page.size = +queryParams.get('pageSize')
     }
 
     renderQueryParams()
@@ -213,6 +228,8 @@ function renderQueryParams() {
 
     document.querySelector('.sort-field').value = sortField || ''
     document.querySelector(`input[name="sort-dir"][value="${sortDir}"]`).checked = true
+
+    renderPageNum()
 }
 
 function setQueryParams() {
@@ -224,6 +241,11 @@ function setQueryParams() {
     if (gQueryOptions.sortBy.sortField) {
         queryParams.set('sortField', gQueryOptions.sortBy.sortField)
         queryParams.set('sortDir', gQueryOptions.sortBy.sortDir)
+    }
+
+    if (gQueryOptions.page) {
+        queryParams.set('pageIdx', gQueryOptions.page.idx)
+        queryParams.set('pageSize', gQueryOptions.page.size)
     }
 
 

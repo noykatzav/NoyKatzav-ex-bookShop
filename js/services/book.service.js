@@ -114,12 +114,13 @@ function updatePrice(bookId, newPrice) {
   saveBooks()
 }
 
-function addBook(newTitle, newPrice) {
+function addBook(newTitle, newPrice, newRating) {
 
   const newBook = {
     id: generateId(),
     title: newTitle,
     price: newPrice,
+    rating: newRating,
   }
 
   gBooks.push(newBook)
