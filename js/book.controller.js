@@ -1,7 +1,8 @@
 'use strict'
 var gQueryOptions = {
     filterBy: {title: '', minRating: 0},
-    sortBy: { sortField: '', sortDir: 1 }
+    sortBy: { sortField: '', sortDir: 1 },
+    page: { idx: 0, size: 5 }
 }
 
 
@@ -27,7 +28,7 @@ function renderBooks() {
 
     const elBooksTable = document.querySelector('tbody')
     elBooksTable.innerHTML = booksHtmls.join('')
-
+    
     renderStats()
 }
 
@@ -116,6 +117,28 @@ function onSort() {
 
     setQueryParams()
     renderBooks()
+}
+
+function onNextPage() {
+    const lastPageIdx = getLastPageIdx(gQueryOptions.filterBy, gQueryOptions.page.size)
+
+    if (gQueryOptions.page.idx + 1 > lastPageIdx) return
+    
+    gQueryOptions.page.idx++ 
+    renderBooks()
+
+    const elPageNum = document.querySelector(".page-num")
+    elPageNum.innerText = gQueryOptions.page.idx + 1
+}
+
+function onPrevPage() {
+    if (gQueryOptions.page.idx - 1 < 0) return
+    
+    gQueryOptions.page.idx--
+    renderBooks()
+
+    const elPageNum = document.querySelector(".page-num")
+    elPageNum.innerText = gQueryOptions.page.idx + 1
 }
 
 function showDetailsModal() {

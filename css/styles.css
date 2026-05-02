@@ -8,12 +8,14 @@
 
 body {
     display: grid;
-    align-items: center;
+    align-items: start;
     justify-items: center;
     gap: 10px;
 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 1rem;
+
+    height: 90vh;
 } 
 
 footer {
@@ -22,6 +24,7 @@ footer {
     right: 0;
     left: 0;
     
+    height: 4vh;
     padding: 0.5rem;
 
     text-align: center;
@@ -132,4 +135,17 @@ label {
 
 .rating-filter, .sort-field {
     width: 100%;
+}
+
+.pagination {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);    
+    align-items: center;
+    justify-items: center;
+
+    border-radius: 10px;
+    background-color: var(--primary-color); 
+    font-size: 0.8rem;
+
+    align-self: end;
 }
