@@ -106,26 +106,28 @@ function removeBook(bookId) {
   saveBooks()
 }
 
-function updatePrice(bookId, newPrice) {
-  const currBook = getBook(bookId)
+function updateBook(currBookId, newBook = {}) {
+  const currBook = getBook(currBookId)
 
-  currBook.price = newPrice
+  if (newBook.title) currBook.title = newBook.title
+  if (newBook.price) currBook.price = newBook.price
+  if (newBook.rating) currBook.rating = newBook.rating
+  if (newBook.imageUrl) currBook.imgUrl = newBook.imageUrl
 
   saveBooks()
 }
 
-function addBook(newTitle, newPrice, newRating, newImageUrl) {
+function addBook(newBook = {}) {
 
-  const newBook = {
+  const newBookObj = {
     id: generateId(),
-    title: newTitle,
-    price: newPrice,
-    rating: newRating,
-    imgUrl: newImageUrl,
-    
+    title: newBook.title,
+    price: newBook.price,
+    rating: newBook.rating,
+    imgUrl: newBook.imgUrl,  
   }
 
-  gBooks.push(newBook)
+  gBooks.unshift(newBookObj)
   saveBooks()
 }
 
@@ -158,7 +160,7 @@ function getLastPageIdx(filterBy, pageSize) {
     return Math.ceil(length / pageSize) - 1
 }
 
-function _filter(filterBy) {
+function _filter(filterBy = {}) {
   var allBooks = [...gBooks]
   
   if (filterBy.title) allBooks = allBooks.filter(book => book.title.toLowerCase().includes(filterBy.title.toLowerCase()))

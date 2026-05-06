@@ -5,6 +5,8 @@ var gQueryOptions = {
     page: { idx: 0, size: 5 }
 }
 
+var gCurrBook = {}
+
 
 function onInit() {
     readQueryParams()
@@ -53,15 +55,11 @@ function onReadBook(bookId) {
 }
 
 function onUpdateBook(bookId) {
-    const newPrice = +prompt('Please enter the new price')
 
-    if (!newPrice) return
-    
-    updatePrice(bookId, newPrice)
+    gCurrBook = getBook(bookId)
 
-    renderBooks()
-
-    showSuccessModal('Book price updated successfully!')
+    renderBookEditModal(gCurrBook)
+    showBookEditModal()
 }
 
 function onRemoveBook(bookId) {
@@ -72,6 +70,7 @@ function onRemoveBook(bookId) {
 }
 
 function onAddBook() {
+    renderBookEditModal()
     showBookEditModal()
 }
 
@@ -81,16 +80,24 @@ function onSaveBook() {
     const ratingVal = document.querySelector(".book-edit-modal form .book-rating").value
     const imageVal = document.querySelector(".book-edit-modal form .book-image").value
 
-    
-    addBook(titleVal, priceVal, ratingVal, imageVal)
-    renderBooks()
-    
-    if (!titleVal || !priceVal || !ratingVal || !imageVal) {
-        showSuccessModal('Your book was added! Note: some details are missing - you can update them anytime')
-        return
-    }
+    if (gCurrBook && gCurrBook.id) { 
+        updateBook(gCurrBook.id, {title: titleVal, price: priceVal, rating: ratingVal, imgUrl: imageVal})
+        renderBooks()
 
-    showSuccessModal('Book added successfully!')
+        showSuccessModal('Book saved successfully!')
+        
+        gCurrBook = {}
+    } else {
+        addBook({title: titleVal, price: priceVal, rating: ratingVal, imgUrl: imageVal})
+        renderBooks()
+        
+        if (!titleVal || !priceVal || !ratingVal || !imageVal) {
+            showSuccessModal('Your book was added! Note: some details are missing - you can update them anytime')
+            return
+        }
+        
+        showSuccessModal('Book added successfully!')
+    }
 }
 
 function onFilters() {
@@ -161,8 +168,6 @@ function showDetailsModal() {
 }
 
 function showBookEditModal() {
-    clearBookEditModal()
-
     document.querySelector(".book-edit-modal").showModal()
 }
 
@@ -170,18 +175,28 @@ function onCloseBookEditModal() {
     document.querySelector('.book-edit-modal').close()
 }
 
-function clearBookEditModal() {
+function renderBookEditModal(book = {}) { 
+    const elModalHeader = document.querySelector(".book-edit-modal form h2")
+    
     const elModalTitle = document.querySelector(".book-edit-modal form .book-title")
     const elModalPrice = document.querySelector(".book-edit-modal form .book-price")
     const elModalRating = document.querySelector(".book-edit-modal form .book-rating")
-    const elModalImgPath = document.querySelector(".book-edit-modal form .book-image")
+    const elModalImgUrl = document.querySelector(".book-edit-modal form .book-image")
     const elModalImg = document.querySelector(".book-edit-modal form img")
 
-    elModalTitle.value = ''
-    elModalPrice.value = ''
-    elModalRating.value = ''
-    elModalImgPath.value = ''
-    elModalImg.src = ''
+    elModalImg.style.height = ''
+    
+    if (book && book.id) {
+        elModalHeader.innerText = 'Edit Book'
+        
+        if (book.imgUrl) elModalImg.style.height = '350px'
+    } else elModalHeader.innerText = 'Add Book'
+
+    elModalTitle.value = book.title || ''
+    elModalPrice.value = book.price || ''
+    elModalRating.value = book.rating || ''
+    elModalImgUrl.value = book.imgUrl || ''
+    elModalImg.src = book.imgUrl || ''
 
 }
 

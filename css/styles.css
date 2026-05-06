@@ -149,10 +149,10 @@ label {
     grid-template-columns: repeat(3, 1fr);    
     align-items: center;
     justify-items: center;
-
+    
     border-radius: 10px;
     background-color: var(--primary-color); 
     font-size: 0.8rem;
-
+    
     align-self: end;
 }
