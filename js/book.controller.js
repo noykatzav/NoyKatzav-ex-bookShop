@@ -16,9 +16,9 @@ function renderBooks() {
 
     const booksHtmls = books.map(book => `
         <tr class="book book${book.id}">
-            <td class="title">${book.title}</td>
-            <td class="rating">${book.rating}</td>
-            <td class="price">${book.price} ₪</td>
+            <td class="title">${book.title || ''}</td>
+            <td class="rating">${book.rating || ''}</td>
+            <td class="price">${book.price || ''} ₪</td>
             <td class="actions">                        
                 <button onclick="onReadBook('${book.id}')">Read</button>
                 <button onclick="onUpdateBook('${book.id}')">Update</button>
@@ -72,18 +72,23 @@ function onRemoveBook(bookId) {
 }
 
 function onAddBook() {
-    const title = prompt('What`s the title of your book?')
-    const price =  +prompt('What`s the price of your book?')
-    const rating =  +prompt('What`s your book`s rating?')
+    showBookEditModal()
+}
 
+function onSaveBook() {
+    const titleVal = document.querySelector(".book-edit-modal form .book-title").value
+    const priceVal = document.querySelector(".book-edit-modal form .book-price").value
+    const ratingVal = document.querySelector(".book-edit-modal form .book-rating").value
+    const imageVal = document.querySelector(".book-edit-modal form .book-image").value
 
-    if (!title || !price || !rating) {
-        showFailureModal('Book title or price are empty')
+    
+    addBook(titleVal, priceVal, ratingVal, imageVal)
+    renderBooks()
+    
+    if (!titleVal || !priceVal || !ratingVal || !imageVal) {
+        showSuccessModal('Your book was added! Note: some details are missing - you can update them anytime')
         return
     }
-    
-    addBook(title, price, rating)
-    renderBooks()
 
     showSuccessModal('Book added successfully!')
 }
@@ -152,14 +157,37 @@ function onPrevPage() {
 }
 
 function showDetailsModal() {
-    const elModal = document.querySelector(".details-modal")
+    document.querySelector(".details-modal").showModal()
+}
 
-    elModal.showModal()
+function showBookEditModal() {
+    clearBookEditModal()
+
+    document.querySelector(".book-edit-modal").showModal()
+}
+
+function onCloseBookEditModal() {
+    document.querySelector('.book-edit-modal').close()
+}
+
+function clearBookEditModal() {
+    const elModalTitle = document.querySelector(".book-edit-modal form .book-title")
+    const elModalPrice = document.querySelector(".book-edit-modal form .book-price")
+    const elModalRating = document.querySelector(".book-edit-modal form .book-rating")
+    const elModalImgPath = document.querySelector(".book-edit-modal form .book-image")
+    const elModalImg = document.querySelector(".book-edit-modal form img")
+
+    elModalTitle.value = ''
+    elModalPrice.value = ''
+    elModalRating.value = ''
+    elModalImgPath.value = ''
+    elModalImg.src = ''
+
 }
 
 function showSuccessModal(txt) {
     const elModal = document.querySelector(".success-modal")
-    elModal.innerText = txt + ' ✅'
+    elModal.innerText =  '✅ ' + txt
 
     elModal.showModal()
 
@@ -170,7 +198,7 @@ function showSuccessModal(txt) {
 
 function showFailureModal(txt) {
     const elModal = document.querySelector(".failure-modal")
-    elModal.innerText = txt + ' ❗️'
+    elModal.innerText =  '❗️ ' + txt
 
     elModal.showModal()
 

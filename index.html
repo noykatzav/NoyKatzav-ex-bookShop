@@ -17,6 +17,29 @@
             <pre></pre>
         </form>
     </dialog>
+    
+    <dialog class="book-edit-modal">
+        <form method="dialog" onsubmit="onSaveBook()">            
+            <h2>Add Book</h2>
+            <input class="book-title" type="text" placeholder="Enter title">
+            <input class="book-price" type="number" placeholder="Enter price">
+            <select class="book-rating">
+                <option value="">Choose rating</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+            <img src="" alt="">
+            <input class="book-image" type="text" placeholder="Enter image path">
+            <div class="actions">
+                <button type="button" onclick="onCloseCarEditModal()">Cancel</button>
+                <button>Save</button>
+            </div>        
+        </form>
+    </dialog>
+
 
     <dialog class="success-modal">
         <form method="dialog"></form>

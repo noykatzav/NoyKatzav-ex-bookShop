@@ -69,6 +69,8 @@ dialog {
     font-size: 1rem;
     text-align: center;
     font-weight: bold;
+
+    background-color: rgb(245, 248, 255);
 }
 
 span {
@@ -109,6 +111,11 @@ span {
 .failure-modal {
     background-color: rgb(253, 220, 220);
     border: none;
+}
+
+.book-edit-modal form {
+    display: grid;
+    gap: 5px;
 }
 
 pre img {
